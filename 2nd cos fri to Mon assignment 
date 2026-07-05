@@ -1,0 +1,27 @@
+def calculate_cgpa():
+    print("--- Personal Pocket CGPA Calculator ---")
+    num_courses = int(input("Enter number of courses: "))
+    total_points = 0
+    total_units = 0
+    
+    for i in range(num_courses):
+        print(f"\nCourse {i+1}:")
+        grade = input("Enter grade (A, B, C, D, E, F): ").upper()
+        unit = float(input("Enter credit unit: "))
+        
+       
+        if grade == 'A': points = 5
+        elif grade == 'B': points = 4
+        elif grade == 'C': points = 3
+        elif grade == 'D': points = 2
+        elif grade == 'E': points = 1
+        else: points = 0
+            
+        total_points += (points * unit)
+        total_units += unit
+        
+    cgpa = total_points / total_units
+    print(f"\nYour Total CGPA is: {cgpa:.2f}")
+
+if __name__ == "__main__":
+    calculate_cgpa()
